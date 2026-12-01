@@ -1,0 +1,1 @@
+egg_count = int.bit_count

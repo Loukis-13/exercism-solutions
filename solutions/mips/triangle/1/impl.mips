@@ -1,0 +1,55 @@
+# | Register | Usage     | Type    | Description                                                                        |
+# | -------- | --------- | ------- | ---------------------------------------------------------------------------------- |
+# | `$a0`    | input     | integer | side a                                                                             |
+# | `$a1`    | input     | integer | side b                                                                             |
+# | `$a2`    | input     | integer | side c                                                                             |
+# | `$v0`    | output    | integer | type of triangle (`0` = scalene, `1` = isoceles, `2` = equilateral, `3` = invalid) |
+# | `$t0-9`  | temporary | any     | used for temporary storage                                                         |
+
+.globl triangle
+
+triangle:
+        add $t0, $a0, $a1   # a + b
+        add $t1, $a0, $a2   # a + c
+        add $t2, $a1, $a2   # b + c
+
+        beqz $t1, invalid   # a + b == 0
+        beqz $t2, invalid   # a + c == 0
+
+        slt $t3, $t0, $a2   # (a + b) < c
+        bnez $t3, invalid
+        slt $t3, $t1, $a1   # (a + c) < b
+        bnez $t3, invalid
+        slt $t3, $t2, $a0   # (b + c) < a
+        bnez $t3, invalid
+
+        xor $t0, $a0, $a1   # check if A and B are equals through XOR
+        xor $t1, $a0, $a2   # check if A and C are equals through XOR
+        xor $t2, $a1, $a2   # check if B and C are equals through XOR
+
+        or $t3, $t0, $t1
+        beqz $t3, equilateral   # ((a ^ b) | (a ^ c)) == 0
+
+        beqz $t0, isoceles   # (a ^ b) == 0
+        beqz $t1, isoceles   # (a ^ c) == 0
+        beqz $t2, isoceles   # (b ^ c) == 0
+
+        b scalene
+
+        jr $ra
+
+invalid:
+        li $v0, 3
+        jr $ra
+
+equilateral:
+        li $v0, 2
+        jr $ra
+
+isoceles:
+        li $v0, 1
+        jr $ra
+
+scalene:
+        li $v0, 0
+        jr $ra

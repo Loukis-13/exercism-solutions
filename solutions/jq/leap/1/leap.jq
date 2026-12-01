@@ -1,0 +1,1 @@
+.year % (if .year % 100 == 0 then 400 else 4 end) == 0

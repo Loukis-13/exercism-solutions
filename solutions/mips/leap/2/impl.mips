@@ -1,0 +1,31 @@
+## Registers
+
+# | Register | Usage     | Type    | Description                                      |
+# | -------- | --------- | ------- | ------------------------------------------------ |
+# | `$a0`    | input     | integer | year to check                                    |
+# | `$v0`    | output    | boolean | input is leap year (`0` = `false`, `1` = `true`) |
+# | `$t0-9`  | temporary | any     | used for temporary storage                       |
+
+.globl is_leap_year
+
+is_leap_year:
+        li $t0, 100
+
+        rem $t1, $a0, $t0
+
+        beqz $t1, divisible_by_hundred
+        li $t0, 4
+        j calc
+        
+divisible_by_hundred:
+        li $t0, 400
+        
+calc:
+        rem $t1, $a0, $t0
+        beqz $t1, leap
+        
+        li $v0, 0 # not leap
+        jr $ra
+leap:
+        li $v0, 1
+        jr $ra

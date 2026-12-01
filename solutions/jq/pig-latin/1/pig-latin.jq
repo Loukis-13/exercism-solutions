@@ -1,0 +1,1 @@
+.phrase | gsub("\\b(?<first>x(?!r)|y(?!t)|[^aeiouqxy\\s]*(?:qu?)?)(?<second>\\S+)\\b"; "\(.second)\(.first)ay")

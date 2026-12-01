@@ -1,0 +1,1 @@
+convert=lambda n:"".join(f"Pl{v}ng"for(k,v)in((3,"i"),(5,"a"),(7,"o"))if n%k==0)or str(n)

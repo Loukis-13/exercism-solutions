@@ -1,0 +1,31 @@
+# | Register | Usage     | Type    | Purpose                    |
+# | -------- | --------- | ------- | -------------------------- |
+# | `$a0`    | input     | integer | given value                |
+# | `$v0`    | output    | integer | difference of squares      |
+# | `$t0-9`  | temporary | any     | used for temporary storage |
+
+.globl difference_of_squares
+
+difference_of_squares:
+        li $t1 0
+        li $t2 0
+        add $t0, $a0, $zero   # counter
+
+        loop:
+                beqz $t0, end_loop
+                add $t1, $t1, $t0
+
+                mul $t9, $t0, $t0
+                add $t2, $t2, $t9
+
+                subi $t0, $t0, 1
+
+                j loop
+
+        end_loop:
+
+        mul $t1, $t1, $t1
+
+        sub $v0, $t1, $t2
+
+        jr $ra

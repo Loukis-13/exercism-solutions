@@ -1,0 +1,26 @@
+# | Register | Usage     | Type    | Description                |
+# | -------- | --------- | ------- | -------------------------- |
+# | `$a0`    | input     | integer | input number               |
+# | `$v0`    | output    | integer | number of eggs             |
+# | `$t0-9`  | temporary | any     | used for temporary storage |
+
+.globl egg_count
+
+egg_count:
+        li $v0, 0
+
+__loop:
+        beqz $a0, __end
+        
+        andi $t0, $a0, 1
+
+        srl $a0, $a0, 1
+
+        beqz $t0, __loop
+
+        addi $v0, $v0, 1
+        
+        j __loop
+
+__end:
+        jr $ra

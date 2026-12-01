@@ -1,0 +1,4 @@
+!yamlscript/v0
+
+defn count-words(sentence):
+  sentence:lc.re-seq(re-pattern("\w([\w']*\w)?")).map(first):frequencies
